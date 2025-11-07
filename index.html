@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Digital Currency Converter</title>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css"/>
+  <!-- intentionally blank favicon so no icon shows -->
+  <link rel="icon" href="data:;base64,=">
+</head>
+<body>
+  <main class="wrap">
+    <header class="brandbar">
+      <h1 class="app-title">Digital Currency<br>Converter</h1>
+      <button id="installApp" class="install-btn" type="button" title="Install App">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+          <path d="M12 3v10m0 0l4-4m-4 4l-4-4M4 17h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span>Download App</span>
+      </button>
+    </header>
+
+    <section class="card">
+      <!-- FROM / SWAP / TO -->
+      <div class="combo-row">
+        <label class="combo">
+          <img id="fromFlag" class="flag" alt="">
+          <select id="fromSelect" aria-label="From currency"></select>
+        </label>
+
+        <button id="swapBtn" class="swap" type="button" title="Swap">
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+            <path d="M7 7h11l-3-3M17 17H6l3 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+
+        <label class="combo">
+          <img id="toFlag" class="flag" alt="">
+          <select id="toSelect" aria-label="To currency"></select>
+        </label>
+      </div>
+
+      <!-- Amount -->
+      <div class="input-wrap">
+        <input id="amount" type="number" inputmode="decimal" min="0" step="any" placeholder="100" value="100" aria-label="Amount">
+      </div>
+
+      <!-- Convert -->
+      <button id="convertBtn" class="cta" type="button">
+        <span class="cta-label">Convert</span>
+        <span class="cta-spinner" aria-hidden="true"></span>
+      </button>
+
+      <!-- Live rate -->
+      <div class="live-rate">
+        <span>Live rate</span>
+        <span id="rateValue">—</span>
+        <span id="rateTrend" class="trend"></span>
+      </div>
+
+      <!-- Result -->
+      <div class="answer-wrap">
+        <div class="answer-label">Final Answer</div>
+        <div id="answer" class="answer">0.00</div>
+      </div>
+
+      <!-- Live mini-ticker -->
+      <div class="ticker">
+        <div class="ticker-head">
+          <span>Live pairs</span>
+          <button id="refreshTicker" class="tiny-btn" type="button" title="Refresh">↻</button>
+        </div>
+        <div id="tickerList" class="ticker-list"></div>
+      </div>
+
+      <!-- History -->
+      <div class="history-bar">
+        <div class="history-title">Conversion history</div>
+        <button id="downloadCsv" class="download-btn" type="button" title="Download CSV">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+            <path d="M12 3v10m0 0l4-4m-4 4l-4-4M4 17h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>Download CSV</span>
+        </button>
+      </div>
+      <div id="history" class="history-list"></div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" hidden></div>
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,1 @@
+Deploy steps:\n1) Upload the folder to Netlify (drag & drop) or any HTTPS host.\n2) Open the site URL and click 'Download App' to install.\n3) App has offline fallback cache for static files and last rates.\n
